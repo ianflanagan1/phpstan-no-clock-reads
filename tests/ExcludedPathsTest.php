@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpstanRules\NoClockReads\Tests;
 
-use IanFlanagan\PhpstanExemptions\ApprovedCode;
+use IanFlanagan\PhpRuleExemptions\ApprovedCode;
 use IanFlanagan\PhpstanNameBans\BannedUsesRule;
 use IanFlanagan\PhpstanRules\NoClockReads\ClockBan;
 use Override;

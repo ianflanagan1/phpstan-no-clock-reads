@@ -17,7 +17,7 @@
     ],
     "require": {
         "php": "^8.3",
-        "ianflanagan1/phpstan-exemptions": "^0.1@dev",
+        "ianflanagan1/php-rule-exemptions": "^0.1@dev",
         "ianflanagan1/phpstan-name-bans": "^0.1@dev",
         "phpstan/phpstan": "^2.4"
     },
@@ -30,7 +30,7 @@
     "repositories": [
         {
             "type": "path",
-            "url": "$HOME/projects/php/phpstan-exemptions"
+            "url": "$HOME/projects/php/php-rule-exemptions"
         },
         {
             "type": "path",

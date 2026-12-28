@@ -1,5 +1,5 @@
 # As a preset sets them. The hash is of data/SystemClock.php: when that changes, the test's failure
-# doesn't give the new one, but phpstan-exemptions' OutdatedApprovedCodeRule does.
+# doesn't give the new one, but php-rule-exemptions' OutdatedApprovedCodeRule does.
 parameters:
     noClockReads:
         approvedCode:

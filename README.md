@@ -30,7 +30,7 @@ parameters:
             - tests/*
 ```
 
-- `approvedCode`: the methods whose own code may read the clock. An entry holds only while the method's file has the hash given, so a change to it needs approving again, and the rule reports the class with the new hash. [phpstan-exemptions](https://github.com/ianflanagan1/phpstan-exemptions) says what an entry covers.
+- `approvedCode`: the methods whose own code may read the clock. An entry holds only while the method's file has the hash given, so a change to it needs approving again, and the rule reports the class with the new hash. [php-rule-exemptions](https://github.com/ianflanagan1/php-rule-exemptions) says what an entry covers.
 - `excludePaths`: where any code may read the clock, such as a project's tests. Each is an `fnmatch()` pattern from the directory PHPStan runs in, and its `*` matches a `/` too.
 
 Both are empty by default.

@@ -1,7 +1,7 @@
 parametersSchema:
     noClockReads: structure([
         # The methods whose own code may read the clock, each with the reason and the hash of the
-        # code approved: see phpstan-exemptions
+        # code approved: see php-rule-exemptions
         approvedCode: arrayOf(structure([reason: string(), hash: string()]), string())
         # Where any code may, such as tests/*: fnmatch() patterns from the working directory, in
         # which * matches a / too
@@ -15,12 +15,12 @@ parameters:
 
 services:
     noClockReadsApprovedCode:
-        class: IanFlanagan\PhpstanExemptions\ApprovedCode
+        class: IanFlanagan\PhpRuleExemptions\ApprovedCode
         arguments:
             approvals: %noClockReads.approvedCode%
         autowired: false
     -
-        class: IanFlanagan\PhpstanExemptions\OutdatedApprovedCodeRule
+        class: IanFlanagan\PhpRuleExemptions\OutdatedApprovedCodeRule
         arguments:
             exempt: @noClockReadsApprovedCode
             parameter: noClockReads.approvedCode
