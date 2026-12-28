@@ -62,6 +62,21 @@ final class ClockBanTest extends RuleTestCase
         ]);
     }
 
+    public function test_gmdate_is_allowed_only_with_a_time_that_is_never_null(): void
+    {
+        $this->analyse([__DIR__ . '/data/given-times.php'], [
+            ['`gmdate()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 13, 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.'],
+            ['`gmdate()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 14, 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.'],
+            ['`gmdate()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 15, 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.'],
+            ['`gmdate()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 16, 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.'],
+            ['`gmdate()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 17, 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.'],
+            ['`gmdate()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 18, 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.'],
+            ['`date()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 19, 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.'],
+            ['`gmdate()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 27, 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.'],
+            ['`gmdate()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 29, 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.'],
+        ]);
+    }
+
     public function test_only_the_approved_method_may_read_the_clock(): void
     {
         $this->analyse([__DIR__ . '/data/SystemClock.php'], [

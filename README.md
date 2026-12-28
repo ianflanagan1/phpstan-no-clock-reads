@@ -43,6 +43,8 @@ Both are empty by default.
 
 A use is found however it is written: a call, a first-class callable such as `time(...)`, or a callable named in a string or an array. A method is found on any class below the one listed.
 
+`gmdate()` is allowed where it is given a timestamp that can't be null, since it then reads neither the clock nor the time zone: `gmdate('Y-m-d', $seconds)`. Null means now. `date()` is reported even with a timestamp, since it reads the default time zone.
+
 A date built from a string is reported as well: `new DateTimeImmutable('2026-01-01')` reads the default time zone, and one with a missing part, such as `'10:00'`, reads today's date.
 
 ## What it doesn't find
