@@ -1,0 +1,59 @@
+parametersSchema:
+    noClockReads: structure([
+        # The methods whose own code may read the clock, each with the reason and the hash of the
+        # code approved: see phpstan-exemptions
+        approvedCode: arrayOf(structure([reason: string(), hash: string()]), string())
+        # Where any code may, such as tests/*: fnmatch() patterns from the working directory, in
+        # which * matches a / too
+        excludePaths: listOf(string())
+    ])
+
+parameters:
+    noClockReads:
+        approvedCode: []
+        excludePaths: []
+
+services:
+    noClockReadsApprovedCode:
+        class: IanFlanagan\PhpstanExemptions\ApprovedCode
+        arguments:
+            approvals: %noClockReads.approvedCode%
+        autowired: false
+    -
+        class: IanFlanagan\PhpstanExemptions\OutdatedApprovedCodeRule
+        arguments:
+            exempt: @noClockReadsApprovedCode
+            parameter: noClockReads.approvedCode
+        tags:
+            - phpstan.rules.rule
+    noClockReadsBan:
+        class: IanFlanagan\PhpstanRules\NoClockReads\ClockBan
+        arguments:
+            approved: @noClockReadsApprovedCode
+            workingDirectory: %currentWorkingDirectory%
+            excludePaths: %noClockReads.excludePaths%
+        autowired: false
+    -
+        class: IanFlanagan\PhpstanNameBans\BannedUsesRule
+        arguments:
+            ban: @noClockReadsBan
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanNameBans\BannedFunctionCallablesRule
+        arguments:
+            ban: @noClockReadsBan
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanNameBans\BannedMethodCallablesRule
+        arguments:
+            ban: @noClockReadsBan
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanNameBans\BannedStaticMethodCallablesRule
+        arguments:
+            ban: @noClockReadsBan
+        tags:
+            - phpstan.rules.rule

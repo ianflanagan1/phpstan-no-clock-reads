@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace IanFlanagan\PhpstanRules\NoClockReads;
+
+use IanFlanagan\PhpstanExemptions\ApprovedCode;
+use IanFlanagan\PhpstanNameBans\Report;
+use IanFlanagan\PhpstanNameBans\UseBan;
+use Override;
+use PhpParser\Node\Expr;
+use PHPStan\Analyser\Scope;
+
+final readonly class ClockBan implements UseBan
+{
+    /**
+     * @param ApprovedCode $approved the methods that may read the clock
+     * @param string $workingDirectory the directory the patterns start from
+     * @param list<string> $excludePaths where any code may, as fnmatch() patterns
+     */
+    public function __construct(private ApprovedCode $approved, private string $workingDirectory, private array $excludePaths)
+    {
+    }
+
+    #[Override]
+    public function names(): array
+    {
+        return [
+            'time()',
+            'microtime()',
+            'hrtime()',
+            'gettimeofday()',
+            'date()',
+            'gmdate()',
+            'idate()',
+            'getdate()',
+            'localtime()',
+            'mktime()',
+            'gmmktime()',
+            'strtotime()',
+            'date_create()',
+            'date_create_immutable()',
+            'date_create_from_format()',
+            'date_create_immutable_from_format()',
+            'DateTime::__construct()',
+            'DateTime::createFromFormat()',
+            'DateTimeImmutable::__construct()',
+            'DateTimeImmutable::createFromFormat()',
+            'IntlCalendar::createInstance()',
+            'IntlCalendar::getNow()',
+        ];
+    }
+
+    #[Override]
+    public function allows(string $name, Expr $use, Scope $scope): bool
+    {
+        return $this->approved->covers($scope) || $this->isExcluded($scope->getTraitReflection()?->getFileName() ?? $scope->getFile());
+    }
+
+    #[Override]
+    public function report(string $name): Report
+    {
+        return new Report('noClockReads.use', 'reads the clock or the default time zone, so what the code gives depends on when and where it runs', 'Take the time as a value. An orchestrator reads it through a `Clock` port, whose adapter is the one class approved to read the clock.');
+    }
+
+    private function isExcluded(string $file): bool
+    {
+        $directory = rtrim($this->workingDirectory, '/') . '/';
+
+        if (!str_starts_with($file, $directory)) {
+            return false;
+        }
+
+        $relative = substr($file, strlen($directory));
+
+        foreach ($this->excludePaths as $path) {
+            if (fnmatch($path, $relative)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
