@@ -60,7 +60,7 @@ final readonly class ClockBan implements UseBan
     #[Override]
     public function report(string $name): Report
     {
-        return new Report('noClockReads.use', 'reads the clock or the default time zone, so what the code gives depends on when and where it runs', 'Take the time as a value. An orchestrator reads it through a `Clock` port, whose adapter is the one class approved to read the clock.');
+        return new Report('noClockReads.use', 'reads the clock or the default time zone, so what the code gives depends on when and where it runs', 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.');
     }
 
     private function isExcluded(string $file): bool

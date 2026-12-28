@@ -26,7 +26,7 @@ final class ExcludedPathsTest extends RuleTestCase
     public function test_code_in_an_excluded_path_may_read_the_clock_but_not_a_trait_outside_it(): void
     {
         $this->analyse([__DIR__ . '/data/excluded/ReadsClock.php', __DIR__ . '/data/ReadsClockInTrait.php'], [
-            ['`time()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 9, 'Take the time as a value. An orchestrator reads it through a `Clock` port, whose adapter is the one class approved to read the clock.'],
+            ['`time()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 9, 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.'],
         ]);
     }
 
@@ -36,7 +36,7 @@ final class ExcludedPathsTest extends RuleTestCase
         $this->excludePaths = ['*'];
 
         $this->analyse([__DIR__ . '/data/excluded/ReadsClock.php', __DIR__ . '/data/ReadsClockInTrait.php'], [
-            ['`time()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 9, 'Take the time as a value. An orchestrator reads it through a `Clock` port, whose adapter is the one class approved to read the clock.'],
+            ['`time()` reads the clock or the default time zone, so what the code gives depends on when and where it runs.', 9, 'Take the time as a value. An orchestrator reads it through the `Clock` port of ianflanagan1/php-clock, whose `SystemClock` is the one class approved to read the clock.'],
         ]);
     }
 

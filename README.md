@@ -1,6 +1,6 @@
 # phpstan-no-clock-reads
 
-A PHPStan rule that reports code that reads the clock. Code that does gives something different each time it runs, so a test can't say what it should give. One class in a program should read the clock, behind a `Clock` port, and everything else should take the time as a value.
+A PHPStan rule that reports code that reads the clock. Code that does gives something different each time it runs, so a test can't say what it should give. One class in a program should read the clock, behind a `Clock` port, and everything else should take the time as a value. [php-clock](https://github.com/ianflanagan1/php-clock) is the package to use: it has the port, `Clock`, the class that reads the clock, `SystemClock`, and a fake for tests.
 
 ## Installation
 
@@ -23,7 +23,7 @@ Requires PHP 8.3+ and PHPStan 2.4+.
 parameters:
     noClockReads:
         approvedCode:
-            'App\SystemClock::now()':
+            'IanFlanagan\PhpClock\SystemClock::now()':
                 reason: 'the one place that reads the clock'
                 hash: 'b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c'
         excludePaths:
